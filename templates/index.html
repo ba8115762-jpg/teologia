@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Painel de Controle Principal (Professor)</h1>
+    
+    <div class="card">
+        <h2>✍️ Módulo 01: Criação de Perguntas</h2>
+        <form method="POST">
+            <label for="pergunta">Enunciado da Pergunta:</label>
+            <textarea id="pergunta" name="pergunta" rows="4" placeholder="Digite aqui sua nova pergunta para o questionário..." required></textarea>
+            <button type="submit">Adicionar Nova Pergunta</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>📋 Módulo 02: Status e Acesso Ativo</h2>
+        {% if perguntas %}
+            <div class="link-highlight">
+                <p><strong>URL de Acesso p/ Alunos:</strong> Compartilhe o endereço <code>[SEU-LINK-DO-RENDER]/aluno</code></p>
+            </div>
+            
+            <h3 style="color: var(--primary-accent); margin-top: 30px; border-bottom: none;">Perguntas Ativas ({{ perguntas|length }})</h3>
+            <ul style="list-style-type: none; padding: 0;">
+            {% for pergunta in perguntas %}
+                <li style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="color: var(--secondary-accent); font-weight: bold;">[Q{{ loop.index }}]</span> {{ pergunta.texto }}
+                    </div>
+                    
+                    <form action="{{ url_for('delete_pergunta', pergunta_id=pergunta.id) }}" method="POST" style="margin: 0;">
+                        <button type="submit" 
+                                class="btn-danger"
+                                onclick="return confirm('ATENÇÃO: Tem certeza que deseja APAGAR esta pergunta e TODAS as respostas dos alunos ligadas a ela?');">
+                            Apagar
+                        </button>
+                    </form>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhuma pergunta no sistema. Use o Módulo 01 para ativar o questionário.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>📊 Módulo 03: Log de Respostas Recebidas ({{ respostas|length }})</h2>
+        {% if respostas %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aluno (ID)</th>
+                        <th>Pergunta</th>
+                        <th>Resposta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for resposta in respostas %}
+                    <tr>
+                        <td>{{ resposta.aluno_nome }}</td>
+                        <td>{{ resposta.pergunta }}</td>
+                        <td>{{ resposta.resposta }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Aguardando a primeira transmissão de dados dos alunos.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

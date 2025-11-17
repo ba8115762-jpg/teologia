@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title | default('professor : Breno araujo bonifacio ') }}</title>
+    <style>
+        /* Variáveis de Cores e Estilo Tech Clean */
+        :root {
+            --bg-dark: #1e2124;
+            --card-bg: #282c34;
+            --primary-accent: #00bcd4; /* Ciano Tecnológico */
+            --secondary-accent: #8e24aa; /* Roxo para títulos */
+            --text-light: #f1f1f1;
+            --text-secondary: #aaaaaa;
+            --border-color: #3e4451;
+            --shadow-color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Base */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background-color: var(--card-bg);
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-accent);
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: var(--primary-accent);
+            letter-spacing: 1px;
+        }
+        nav { margin-top: 15px; }
+        nav a {
+            color: var(--text-light);
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s, color 0.3s;
+        }
+        nav a:hover {
+            color: var(--primary-accent);
+            border-color: var(--primary-accent);
+        }
+
+        /* Estilo de Card */
+        .card {
+            background-color: var(--card-bg);
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--secondary-accent);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            border-left: 5px solid var(--primary-accent);
+            transform: translateY(-3px);
+        }
+
+        /* Títulos */
+        h1, h2 {
+            color: var(--secondary-accent);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* Inputs e Botões */
+        input[type="text"], textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #3e4451;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 12px 15px;
+            border-radius: 4px;
+        }
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 5px var(--primary-accent);
+            outline: none;
+        }
+        button[type="submit"] {
+            background-color: var(--primary-accent);
+            color: var(--bg-dark); 
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        button[type="submit"]:hover {
+            background-color: #0097a7;
+            transform: translateY(-1px);
+        }
+
+        /* Botão de Exclusão (Danger) */
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            margin-left: 10px;
+        }
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Tabela e Listas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: var(--secondary-accent);
+            color: white; 
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) { background-color: #242424; }
+        ul { list-style-type: none; padding: 0; }
+        ul li {
+            background-color: #2e343e;
+            border-left: 3px solid var(--primary-accent);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            transition: background-color 0.2s;
+        }
+        ul li:hover { background-color: #383e46; }
+
+        /* Link de Destaque */
+        .link-highlight {
+            background: #202327;
+            border: 1px solid var(--primary-accent);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .link-highlight code {
+            background: #000;
+            color: var(--primary-accent);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container { margin: 20px auto; padding: 0 10px; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--border-color); margin-bottom: 15px; border-radius: 8px;}
+            td { border: none; border-bottom: 1px solid #2a2a2a; position: relative; padding-left: 45%; text-align: right; color: var(--text-light); }
+            td:last-child { border-bottom: none; }
+            td:before { 
+                position: absolute; top: 6px; left: 6px; width: 40%; padding-right: 10px; 
+                white-space: nowrap; text-align: left; font-weight: bold; color: var(--primary-accent);
+            }
+            td:nth-of-type(1):before { content: "Aluno (ID)"; }
+            td:nth-of-type(2):before { content: "Pergunta"; }
+            td:nth-of-type(3):before { content: "Resposta"; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>[ teologia - Painel de perguntas e respostas]</h1>
+        <nav>
+            <a href="/">Interface do Professor</a>
+            <a href="/aluno">Interface do Aluno</a>
+        </nav>
+    </header>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

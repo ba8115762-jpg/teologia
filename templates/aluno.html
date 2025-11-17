@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Interface de Resposta - Aluno</h1>
+    
+    <div class="card">
+        <form method="POST" id="questionarioForm">
+            <label for="aluno_nome">Seu Nome/Identificador:</label>
+            <input type="text" id="aluno_nome" name="aluno_nome" required>
+
+            <hr style="margin-top: 30px; border-color: var(--border-color);">
+            <h2>Questionário Ativo</h2>
+            
+            {% if perguntas %}
+                {% for pergunta in perguntas %}
+                    <div style="margin-bottom: 30px;">
+                        <label style="font-size: 1.1em;">
+                            <span style="color: var(--primary-accent); font-weight: 700;">[p{{ loop.index }}]</span> {{ pergunta.texto }}
+                        </label>
+                        <textarea 
+                            name="pergunta_{{ pergunta.id }}" 
+                            rows="4" 
+                            placeholder="Insira sua resposta aqui." 
+                            required></textarea>
+                    </div>
+                {% endfor %}
+
+                <button type="submit">Finalizar e Enviar Respostas</button>
+            {% else %}
+                <p>Nenhuma tarefa pendente no momento.</p>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if alert_message %}
+    <script>
+        // 1. Exibe o alerta com a mensagem do servidor
+        alert("{{ alert_message }}");
+        
+        // 2. Limpa o formulário e recarrega a página para remover a mensagem da URL e permitir um novo envio limpo
+        document.getElementById('questionarioForm').reset();
+        window.location.href = "{{ url_for('aluno_responder') }}";
+    </script>
+    {% endif %}
+
+{% endblock %}
